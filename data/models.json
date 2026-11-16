@@ -4497,5 +4497,163 @@
       "text",
       "image"
     ]
+  },
+  {
+    "id": "claude-fable-52",
+    "name": "Claude Fable 5.2",
+    "company": "Anthropic",
+    "origin": "us",
+    "date": "2026-11",
+    "params": null,
+    "flagship": true,
+    "desc": "Anthropic 于 2026-11-09 发布的最强技术工作模型，与 Claude Mythos 5.2 同源，官方称在编程、推理与视觉上均有提升。价格降至输入 $8 / 输出 $40 每百万 tokens（较 Fable 5.1 的 $10/$50 下降 20%，仅为 Haiku 5.5 的 80 倍），可选 fast mode 把生成速度提高至 2.5 倍、价格 $16/$80；输出速度较 Fable 5.1 快约 30%。设 low/medium/high/xhigh/max 五档 effort。FrontierCode 2.0 上 High 档 45.3%（与 Opus 5.5 最佳成绩 45.5% 持平，约为其一半单任务成本），Xhigh 档达 49.1%，为已发布模型中最高；BenchCAD 2.1 Max 档 83.5（Opus 5.5 为 65.3、Fable 5.1 为 44.4）；Chartography 66.4%；WANDR 上 Medium 档即达到 Opus 5.5 的最好成绩、成本约 40%。官方披露其帮助工程师完成 Python→Rust 关键服务迁移（启动快约 26 倍），并在一个实验中调度 1000 多个子 agent、连续 8 天写出可在笔记本启动的完整操作系统原型。API 名 claude-fable-5-2。",
+    "tags": [
+      "旗舰",
+      "编程",
+      "长程任务",
+      "Agent",
+      "科研"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image"
+    ]
+  },
+  {
+    "id": "claude-mythos-52",
+    "name": "Claude Mythos 5.2",
+    "company": "Anthropic",
+    "origin": "us",
+    "date": "2026-11",
+    "params": null,
+    "flagship": true,
+    "desc": "与 Claude Fable 5.2 同一底座的网络安全/生命科学高防护版本，2026-11-09 同步发布，不向公众开放，仅通过 Anthropic 扩展后的 Cyber Verification Program 与生命科学受信访问项目提供给合规组织。定价同 Fable 5.2（输入 $8 / 输出 $40 每百万 tokens，fast mode $16/$80）。官方内部 CVE Rediscovery 评测（2026 年 10 月一轮、1829 个 CVE）显示其发现的漏洞比 Claude Opus 5.5 多 10.2%、比 Mythos 5.1 多 14.4%；合作安全厂商称其确认的漏洞中有六分之一是其他前沿模型全部漏掉的，Mozilla 称在各自扫描活动中漏洞发现指标约为 Mythos 5.1 的两倍。已接入 Claude 的漏洞扫描与代码守护产品线。",
+    "tags": [
+      "旗舰",
+      "网络安全",
+      "受信访问",
+      "生命科学",
+      "安全"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image"
+    ]
+  },
+  {
+    "id": "muse-ember",
+    "name": "Muse Ember",
+    "company": "Meta",
+    "origin": "us",
+    "date": "2026-11",
+    "params": "未公开",
+    "flagship": false,
+    "desc": "Meta 超级智能实验室于 2026-11-09 发布的最小、最高效模型（Muse Ember 1.0），定位是 Agent 一整天反复执行的碎活：工具调用、编码子任务、请求路由、信息抽取与长文档解析。上下文 1M tokens、最大输出 512K tokens，原生理解文本、图像、音频与视频；据称是首个用 Muse Wonder Full 训练出来的轻量模型。定价分层：≤200K 输入时 $0.10/$0.50 每百万 tokens（缓存输入 $0.004），超过 200K 后整单升至 $0.30/$1.50；与 GPT-6 Luna、Claude Haiku 5.5 同处 0.1 美元档。Artificial Analysis 智能指数 36，与 Haiku 5.5 最高档持平，单任务成本约 $0.14（Haiku 约 $0.41）；Meta 自报 AutomationBench-AA 57.8、Agents' Last Exam 61.6、Personal Superintelligence Index 46.8。已通过 Meta Model API、Google Cloud 与 Oracle Cloud 提供服务，Muse Code 平台亦可调用。",
+    "tags": [
+      "轻量",
+      "Agent",
+      "多模态",
+      "1M上下文",
+      "高性价比"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ]
+  },
+  {
+    "id": "gemini-4-hydrogen",
+    "name": "Gemini 4 Hydrogen",
+    "company": "Google",
+    "origin": "us",
+    "date": "2026-11",
+    "params": "未公开",
+    "flagship": false,
+    "desc": "Google DeepMind 于 2026-11-12 正式 GA 的 Gemini 4 系列新成员（API 名 gemini-4-hydrogen），基于 Gemini 4 Carbon 打造、面向日常编程与 Agent 工作流的快速执行档，与 Carbon/Argon 的深度长程推理形成分工。原生 1M tokens 输入、最大输出同为 1M tokens，全上下文窗口统一价：输入 $1.50 / 输出 $7.50 每百万 tokens。首次引入第四档 xhigh 思考级别（低/中/高/超高），默认 high 档在 Artificial Analysis 智能指数拿 51 分、超过 Gemini 4 Argon 的 50 分，xhigh 档达 54 分，同时比同级模型更快完成任务；对比 Gemini 3.8 Flash 在默认高档快 2.5 倍，Terminal-Bench 4.1 从 18.2% 提升到 57%。安全性上称 Agent 越权行为降低最多 81%、服务不足降低 79%，间接提示注入（Gray Swan IPI）抵抗力提升 2.3 倍以上。发布即成为 Google 搜索 AI 功能与 Antigravity 智能体的默认模型，并向全部 AI Studio 档位与免费用户开放。",
+    "tags": [
+      "快速档",
+      "编程",
+      "Agent",
+      "1M上下文",
+      "搜索"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ]
+  },
+  {
+    "id": "ernie-55-flash-preview",
+    "name": "文心 5.5 Flash Preview",
+    "company": "百度",
+    "origin": "cn",
+    "date": "2026-11",
+    "params": "280B (14B 激活)",
+    "flagship": false,
+    "desc": "百度于 2026-11-11 正式发布的基础模型文心 5.5 Flash Preview，总参数 2800 亿、每 token 激活 140 亿，支持最长 1M tokens 上下文，解码速度超过 200 tokens/s。底层采用全新的混合稀疏注意力架构、多路由器 MoE 与 ECHO 多 token 预测以降低算力与显存开销，并首次引入自研 RSI 技术、由 ERNIE Evolve 参与推理优化。官方主打编程（含从真实代码库修复到完整应用构建、游戏开发专项训练）、3D 建模（针对 Blender/CAD 专项训练的参数化建模与空间推理）、知识工作（面向金融法律的 30 万个工作空间、1000 万份参考文件，覆盖 40 多种文件类型）与视频内容创作（15 万个创作环境、适配上千个 skill、累计成片约 5300 分钟）；在 Terminal-Bench、AutomationBench 等基准上称具备竞争力。是百度在大模型竞赛中重新杀回第一阵营的旗舰基础模型，官方同时表示会继续投入基础大模型研发。",
+    "tags": [
+      "编程",
+      "3D建模",
+      "Agent",
+      "1M上下文",
+      "多模态"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image"
+    ]
+  },
+  {
+    "id": "qwen4-max-preview",
+    "name": "Qwen4-Max-Preview",
+    "company": "阿里巴巴",
+    "origin": "cn",
+    "date": "2026-11",
+    "params": "未公开",
+    "flagship": true,
+    "desc": "阿里巴巴通义千问第四代旗舰的预览版，2026-11-11 10:00 上线（模型 ID qwen4-max-preview，别名 qwen4.0-max-preview），官方把升级点概括为知识理解、世界感知、编程与 Agentic 四项。融合文本生成、图片与视频理解及深度思考能力，支持联网搜索、工具调用（Function Calling）、JSON Object/Schema 结构化输出，同时兼容 OpenAI Chat Completions/Responses 与 Anthropic Messages API；上下文 1M tokens，最大输出 393,216 tokens（思考与最终回答共享预算）。首发渠道为千问 AI 平台的 Token Plan 订阅，不支持按量计费，预览期为 2026-11-11 至 11-25 24:00（UTC+8），期内不做变更、结束后下线；限时 2 折、新用户再 5 折，最低约 1 折。同期接入千问办公、Qoder、千问 App 与 Qwen Studio。官方尚未公布参数规模、基准跑分、正式单价与开源计划。",
+    "tags": [
+      "旗舰",
+      "多模态",
+      "深度思考",
+      "1M上下文",
+      "预览版"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image",
+      "video"
+    ]
+  },
+  {
+    "id": "ernie-lightning",
+    "name": "文心闪电 ERNIE Lightning",
+    "company": "百度",
+    "origin": "cn",
+    "date": "2026-11",
+    "params": "800B",
+    "flagship": false,
+    "desc": "百度在 2026-11-12 百度世界 2026 主论坛发布的深度思考应用模型，接入点为 ernie-light-dt-1.0（国际端点 baidu/ernie-light-dt-1.0-intl，2026-11-10 起在 OpenRouter 可见），同步上线百度智能云千帆平台。总参数 8000 亿，上下文与最大输入均为 1M tokens、最大输出 128K，思考模式可开关。核心是自研百度稀疏注意力（BSA）：解码时按历史输出与状态做反馈式 KV 缓存压缩，在效果与记忆存储之间取折中，并能与 DSA、HCA 等高压缩注意力机制兼容；另配套「快慢思考协同」的 Looping 方案，由快思考模型服务业务、慢思考模型作为判定器持续反馈优化。为百度搜索的语音/图像/文字多模态输入与工具调用场景研发，官方称在昆仑芯单机八卡可高速推理，与昆仑芯协同优化后模型 ROI 提升 50%、推理引擎成本下降 30% 以上。千帆标价输入 8 元 / 输出 28 元每百万 tokens（不分高低峰），默认限流 60 请求/分钟。官方未公布独立基准与是否开源。",
+    "tags": [
+      "深度思考",
+      "搜索",
+      "稀疏注意力",
+      "1M上下文",
+      "低成本"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text"
+    ]
   }
 ]
