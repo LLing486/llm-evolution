@@ -4655,5 +4655,182 @@
     "modalities": [
       "text"
     ]
+  },
+  {
+    "id": "gpt-6-2-astra",
+    "name": "GPT-6.2 Astra",
+    "company": "OpenAI",
+    "origin": "us",
+    "date": "2026-11",
+    "params": "未公开",
+    "flagship": true,
+    "desc": "OpenAI 于 2026-11-17 发布的旗舰模型（API 名 gpt-6.2-astra），定位「最难项目的端到端交付」：能改软件、操作电脑、处理文档，接受文本与图片输入、输出文本。上下文 1,050,000 tokens，最大输入 922,000、最大输出 128,000，知识截止 2026-05-18，支持 reasoning token 与多智能体（Multi-agent beta 里可把活派给子代理）。定价每百万 tokens 输入 8 美元、缓存输入 0.40 美元、缓存写入 10 美元、输出 40 美元，输入输出较 GPT-6 Astra 降 20%、缓存输入折扣 60%；输入超过 272K tokens 时输入与缓存翻倍、输出按 1.5 倍计，Batch 五折、Fast 两倍、Ultrafast 三倍（2027-03-01 起六倍）。官方口径：Agents' Last Exam v1.1 比 GPT-6 Astra 高 5.2 个百分点、单任务成本不到其三分之一；比 Claude Fable 5.2 高 5.5 个百分点而成本约为后者 5%。发布当日向 ChatGPT Work 与 Codex 的 Plus/Pro/Enterprise/Edu 用户开放，并同步上线 API（Responses 与 Chat Completions，工具调用需 Responses）。",
+    "tags": [
+      "旗舰",
+      "Agent",
+      "编程",
+      "1M上下文",
+      "降价"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image"
+    ]
+  },
+  {
+    "id": "gpt-6-2-sol",
+    "name": "GPT-6.2 Sol",
+    "company": "OpenAI",
+    "origin": "us",
+    "date": "2026-11",
+    "params": "未公开",
+    "flagship": false,
+    "desc": "与 GPT-6.2 Astra 同日（2026-11-17）发布的日常主力模型（API 名 gpt-6.2-sol），面向日常编程与规模化智能体工作流，可用 Responses API 调用网页搜索、computer use 等工具。上下文 1,050,000 tokens、最大输入 922,000、最大输出 128,000，知识截止 2026-06-01，接受文本与图片输入、输出文本。定价沿用 GPT-6.1 Sol：每百万 tokens 输入 2 美元、缓存输入 0.10 美元、缓存写入 2.5 美元、输出 10 美元，仅为 GPT-5.6 Sol 的一半；同样适用 Batch 五折、Fast 两倍、Ultrafast 三倍的档位规则，且月费 200 美元的 Pro 用户首次可在 Sol 上使用 Ultrafast。官方口径：在 FrontierCode 2.0 上 Sol 最好成绩与 Astra 相差不到 0.5 个百分点，单任务成本约为其五分之一；LifeVal 日常生活任务上超过上一代旗舰 GPT-6 Astra，成本约为其七分之一。",
+    "tags": [
+      "性价比",
+      "Agent",
+      "编程",
+      "1M上下文"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image"
+    ]
+  },
+  {
+    "id": "hy4-flash",
+    "name": "Hy4 flash",
+    "company": "腾讯",
+    "origin": "cn",
+    "date": "2026-11",
+    "params": "224B (含 64B Engram 参数, 12B 激活)",
+    "flagship": false,
+    "desc": "腾讯混元 2026-11-16 发布的极致性价比模型，2026-11-18 以 Tencent Hy License 开放权重（含 Hy4 flash、Hy4 flash-FP8 与预训练版 Hy4 flash-base，同步上 GitHub/Hugging Face/ModelScope/GitCode）。总参数 224B，其中 64B 为 Engram 查表式条件记忆参数，每 token 仅激活 12B；42 层语言主干由 1 层稠密 FFN 加 41 层 MoE 组成，配 identity Hyper-Connections 做层间信息流，视觉侧用 SigLIP2-So400m-Patch16-Res512 编码器经 MLP 投影接入，另内置 0.85B 的 DFly2 五层草稿模型复用目标模型 KV 缓存做长上下文投机解码。支持文本与图片输入、1M（1,048,576）tokens 上下文；KV 缓存压到 Hy4 的 1/6、Hy3 的 1/24，结合 megakernel、4bit 量化与 DFly，官方称解码超过 150 token/s（腾讯口径约 200 token/s）。定价每百万 tokens 输入 0.5 元、输出 2 元、缓存命中 0.02 元，较 Hy4 输入降 12 倍、输出降 9 倍；官方内部评测集 WorkIndex 得分 42.1（Hy4 51.4、Hy4 preview 39.7），单任务成本为 Hy4 的 1/20、Hy4 preview 的 1/13。上线首日 Token 调用量突破 50 万亿，登 OpenRouter 日榜首位，已接入腾讯云 TokenHub、WorkBuddy、元宝、企业微信、QQ、ima 等产品。",
+    "tags": [
+      "开源",
+      "MoE",
+      "多模态",
+      "1M上下文",
+      "低成本"
+    ],
+    "open_source": true,
+    "modalities": [
+      "text",
+      "image"
+    ]
+  },
+  {
+    "id": "qwen4-max",
+    "name": "Qwen4-Max",
+    "company": "阿里巴巴",
+    "origin": "cn",
+    "date": "2026-11",
+    "params": "2.4T (71B 激活, 另 328B N-gram Embedding)",
+    "flagship": true,
+    "desc": "阿里巴巴千问 2026-11-16 正式发布的 Qwen4 系列旗舰（模型 ID qwen4-max），此前 11-11 上线的 qwen4-max-preview 于 11-25 24:00 下线，由正式版接替。总参数 2.4 万亿的稀疏 MoE，每 token 激活 71B，另有 3280 亿参数的 N-gram Embedding 表放在普通内存中查表、不占显存；原生视觉能力、100 万 token 上下文。架构上围绕注意力、残差与嵌入三处改造：每四层中三层用 Gated DeltaNet 压缩历史状态、一层用 Qwen 稀疏注意力（QSA）按块选取上下文，使百万 token 读取速度提升 7 倍以上；Gated Residual 把单通道残差扩成四条带读写门的并行分支。定价每百万 tokens 输入 1.5 美元、输出 4.5 美元、隐式缓存 0.075 美元（缓存降幅 70%），国内按缓存命中每百万 tokens 低至 0.5 元计。官方数据：Agents' Last Exam 46.7 分（较 Qwen3.8-Max 提升 18.8）、Terminal-Bench 4.0 同 Xhigh 档 48.5 分（上代 38.9）、Work360 52.69 分（上代 47.74）、CodeArena 前端盲测全球第 6，单任务平均费用较上代降约 58%（26.58 元降至 11.16 元）；Artificial Analysis 智能指数 43 分。官方称 Max 只是 Qwen4 首款模型，中小尺寸版本将陆续开源，Max 本身不开源。",
+    "tags": [
+      "旗舰",
+      "MoE",
+      "多模态",
+      "1M上下文",
+      "降本"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image",
+      "video"
+    ]
+  },
+  {
+    "id": "gemini-4-neon",
+    "name": "Gemini 4 Neon",
+    "company": "Google",
+    "origin": "us",
+    "date": "2026-11",
+    "params": "未公开",
+    "flagship": false,
+    "desc": "Google 于 2026-11-18 正式 GA 的 Gemini 4 系列「中杯」模型（API 名 gemini-4-neon），定位介于 Gemini 4 Carbon 与 Gemini 4 Hydrogen 之间（Carbon 11-10、Hydrogen 11-12，七周内连发四款）：面向复杂软件工程、知识工作与科研工作流，主打「端到端把活干完」的速度而非跑分上限。定价每百万 tokens 输入 3 美元、缓存输入 0.15 美元（约 0.5 折）、输出 15 美元；统一 1M tokens 上下文窗口，长解码也可到 1M tokens。支持 low/medium/high（默认）/xhigh 四档思考深度。官方与媒体口径：速度约为 Carbon 的 3 倍、单任务成本约为其 60%，在 Artificial Analysis 智能指数最高档位下排第 3，在 Agent Arena Index 上以 1336 分首次上榜即列第 2；另有面向受信任防御人员的网络安全版 Neon for Cyber。同日 Google 还向开发者开放了世界模型 Genie 4 的 API。",
+    "tags": [
+      "Agent",
+      "编程",
+      "1M上下文",
+      "中等价位"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ]
+  },
+  {
+    "id": "mai-code-2",
+    "name": "MAI Code 2",
+    "company": "Microsoft",
+    "origin": "us",
+    "date": "2026-11",
+    "params": "未公开",
+    "flagship": false,
+    "desc": "微软在 2026-11-17 Ignite 2026 大会上发布的自研编程模型（随 MAI Code 2 Flash、MAI Cyber 2 Flash、MAI Realtime 1、Microsoft-Decision-1.1 等一批 MAI 系列同时亮相），仅以 GitHub Copilot 内的托管推理形式提供，不开放权重、无独立 API 端点。面向企业日常编程：跨文件修改、多步调试、重构与仓库级推理，接受文本与图片输入、输出文本，上下文 1,050,000 tokens、最大输入 922,000、最大输出 128,000，支持 low/medium/high/xhigh/max 五档思考深度，模型卡给出 2026-08 的预训练截止。定价走 Copilot 按量计费：促销期每百万 tokens 输入 0.50 美元、缓存输入 0.025 美元、输出 2.50 美元，2027-05-17 起恢复为 1/0.05/5 美元。微软口径（四项编程基准平均，未公布逐项通过率）：综合能力约为 GPT-6.1 Sol 的 98%、成本约 40%；对 Claude Opus 5.5 为 96% 性能、约 5% 成本；模型卡另报 DeepSWE 1.1 73.2%、Terminal-Bench 2.1 84.6%、SWE Atlas 43.1%、FrontierCode v1.1 52.0%。参数规模微软未公布，第三方流传的 2.8 万亿/770 亿激活说法无官方确认。",
+    "tags": [
+      "编程",
+      "Agent",
+      "低成本",
+      "闭源"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image"
+    ]
+  },
+  {
+    "id": "phai-a1",
+    "name": "Phai-A1",
+    "company": "范式智能",
+    "origin": "cn",
+    "date": "2026-11",
+    "params": "35B MoE",
+    "flagship": false,
+    "desc": "范式智能（原第四范式）2026-11-19 发布的首批自研基座模型之一（同批还有视频生成模型 Phai-M1），面向代码开发与 Agent 场景：写代码、修 bug、调用工具、把多步任务做完。35B 参数的 MoE 模型，原生百万 token 上下文（后训练数据直接覆盖长上下文场景，而非外挂式扩展），权重以 Phai-A1-35B-1M 之名在 Hugging Face 与 ModelScope 开放下载，可单张 RTX 3090 本地运行；全链路后训练在华为昇腾平台完成，宣称同等质量下响应速度比同参数级别模型快 8-10 倍。官方基准：SWE-Bench Verified 83.6%、SWE-Bench Pro 65.0%、SWE-Bench Multilingual 74.0%，均高于同尺寸 35B MoE 对照（Ornith-1.5-35B 79.0/59.6/71.4、Qwen3.6-35B 73.4/49.5/未报告）。官方未公布 API 定价（以开放权重+自托管为主），体验入口 phai.phanthy.com。",
+    "tags": [
+      "开源",
+      "MoE",
+      "编程",
+      "Agent",
+      "1M上下文",
+      "昇腾"
+    ],
+    "open_source": true,
+    "modalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "inkling-2-mini",
+    "name": "Inkling 2 Mini",
+    "company": "Thinking Machines",
+    "origin": "us",
+    "date": "2026-11",
+    "params": "26.4B (3.4B 激活, 循环后有效 5.4B)",
+    "flagship": false,
+    "desc": "Thinking Machines Lab 于 2026-11-20 以 Apache 2.0 许可发布并开放权重的多模态小模型（HF 仓库 11-17 创建、11-20 定版），走「每个 token 多想几遍」而不是「多生成 token」的路线：24 层 decoder-only 稀疏 MoE，中间 12 层带共享权重循环跑三遍，等于每 token 有 48 层次应用、每多一次循环约多 1B 有效激活参数；每层每 token 路由到 128 个专家中的 8 个，注意力为局部与全局混合层，图像经 ViT 投影到与文本共享的隐空间联合处理。总参数 26.4B、激活 3.4B（循环后有效 5.4B），文本+图像输入、文本输出，上下文最高 1M tokens；单 checkpoint 约 20GB（20 层 NVFP4、4 层 MXFP8，按训练精度交付而非事后量化），可在 32GB 统一内存的 Mac 或单台 NVIDIA DGX Spark 上本地跑。Artificial Analysis 智能指数 20.1（v5.0.1）、Vals Index 46.5%；官方基准 SWE-Bench Verified 79.2%、Terminal-Bench 2.1 71.6%、DeepSWE v1.1 48.2%、BrowseComp 79.0%。Tinker 平台提供 API 与微调，AA 记录约每百万输入 0.15 美元、输出 0.50 美元。",
+    "tags": [
+      "开源",
+      "小模型",
+      "MoE",
+      "循环Transformer",
+      "本地部署",
+      "多模态"
+    ],
+    "open_source": true,
+    "modalities": [
+      "text",
+      "image"
+    ]
   }
 ]
