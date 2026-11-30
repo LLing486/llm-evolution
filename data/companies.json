@@ -173,5 +173,10 @@
     "color": "#C2410C",
     "logo": "范",
     "origin": "cn"
+  },
+  "Upstage": {
+    "color": "#2f4858",
+    "logo": "UP",
+    "origin": "other"
   }
 }
