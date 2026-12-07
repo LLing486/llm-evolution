@@ -178,5 +178,10 @@
     "color": "#2f4858",
     "logo": "UP",
     "origin": "other"
+  },
+  "Recursive": {
+    "color": "#0f766e",
+    "logo": "RC",
+    "origin": "us"
   }
 }
