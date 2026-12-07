@@ -4969,5 +4969,145 @@
       "text",
       "image"
     ]
+  },
+  {
+    "id": "qwen4-35b-a3b",
+    "name": "Qwen4-35B-A3B",
+    "company": "阿里巴巴",
+    "origin": "cn",
+    "date": "2026-12",
+    "params": "35B MoE（3B 激活，另 20B n-gram embedding + 2B MTP）",
+    "flagship": false,
+    "desc": "阿里 Qwen 团队于 2026-12-03 放出的 Qwen4 开源系列首个模型（Apache-2.0 权重，OpenRouter 12-04 上架），把 Qwen4-Max 的架构与训练方法下放到可自托管尺寸。稀疏 MoE 总参 35B、每 token 激活 3B，另带 20B n-gram embedding 与 2B MTP；隐藏维 2048、40 层，层结构为 10 ×〔3×(Gated DeltaNet → MoE) → 1×(Qwen Sparse Attention → MoE)〕，256 个专家选 8 路由 + 1 共享。原生 1,048,576 token 上下文，带视觉编码器支持图文与视频输入。官方定位是长程智能体、前端与 3D/游戏这类「视觉交付物」代码生成以及 token 效率，基准图含 Terminal-Bench 4.1、FrontierCode-AA 2.0、AA-Briefcase v1.1、AutomationBench-AA 等。Qwen Cloud 定价每百万 tokens 输入 0.06 美元、输出 0.36 美元、隐式缓存 0.003 美元；最大输入 991K、输出 128K（思考模式 256K）。首日支持 Transformers、vLLM、SGLang、TokenSpeed、llama.cpp、Ollama、MLX。",
+    "tags": [
+      "开源",
+      "MoE",
+      "小模型",
+      "Agent",
+      "1M上下文",
+      "多模态",
+      "Apache-2.0"
+    ],
+    "open_source": true,
+    "modalities": [
+      "text",
+      "image",
+      "video"
+    ]
+  },
+  {
+    "id": "flint-1-1",
+    "name": "Flint 1.1",
+    "company": "Recursive",
+    "origin": "us",
+    "date": "2026-12",
+    "params": "39.8B MoE（2.5B 激活）",
+    "flagship": false,
+    "desc": "美国研究机构 Recursive 于 2026-12-02 发布并开源（Apache-2.0）的编码智能体模型，沿用 Flint 1.0 的 39.8B MoE 底座、每 token 激活约 2.5B，262,144 token 上下文（提示与输出共享），推理常开（low/medium/high 三档并与答案一起返回）。这一版主要改后训练，主打跨 harness 的工具调用稳定性——CTO Josh Tobin 直言 v1.0「在部分测试框架里思考过久、工具调用错误太多」，1.1 针对这点重训：官方称 Terminal-Bench 2.1 提升 10%、MCP Atlas（过滤后）提升 22%，厂商自测 Terminal-Bench 2.1 64.5%、SWE-bench Verified 76.6%、SWE-bench Pro v2 91.5%、MCP-Atlas 66.8%（截至发布尚无第三方复现）。权重在 Hugging Face（RecursiveSI/flint-v1.1）、Ollama（flint-1.1）、GGUF/MLX 与 Vercel AI Gateway（免费档）同步提供；没有按 token 计费的官方 API，成本即自托管硬件，BF16 可单卡 B300/H200 运行，量化版约 24GB。",
+    "tags": [
+      "开源",
+      "编程",
+      "Agent",
+      "小模型",
+      "Apache-2.0"
+    ],
+    "open_source": true,
+    "modalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "step-5",
+    "name": "Step 5",
+    "company": "阶跃星辰",
+    "origin": "cn",
+    "date": "2026-12",
+    "params": "600B 稀疏 MoE（27B 激活）",
+    "flagship": true,
+    "desc": "阶跃星辰于 2026-12-01 正式发布并开放使用的旗舰基座模型 Step 5，沿用 9 月 Step 5 Preview 的架构（稀疏 MoE，总参约 600B、每 token 激活 27B），把重点放在智能体任务的执行效率上。原生支持文本、图片、视频输入（单请求最多 60 张图），1M token 上下文、最大输出 64K，支持工具调用、JSON Mode/JSON Schema 与 low/medium/high/xhigh/max 五档推理强度，兼容 Chat Completions、Messages、Responses 三种接口。Artificial Analysis 综合智能指数 40 分（Preview 为 29），官方称是已知万亿参数以下模型的最高分；同一套评测的输出 token 比 Preview 少约 38%，单任务加权 token 从 11.3 万降到 5.3 万（-53%），单任务 API 成本降 36%。Terminal-Bench 4.1 得 44.4%，FrontierCode-AA 2.0 较 Preview 翻倍以上，AA-Briefcase v1.1 的 Elo 从 1421 升到 1479。官方定价（每百万 tokens，人民币）输入 7 元、缓存命中 0.7 元、输出 20 元，与 Preview 同价。此前以匿名代号 HungerG 在编程平台限免测试，一周处理 token 超 8 万亿。",
+    "tags": [
+      "旗舰",
+      "MoE",
+      "Agent",
+      "编程",
+      "多模态",
+      "1M上下文",
+      "高性价比"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image",
+      "video"
+    ]
+  },
+  {
+    "id": "amazon-ergo",
+    "name": "Amazon Ergo",
+    "company": "Amazon",
+    "origin": "us",
+    "date": "2026-12",
+    "params": "1.1T MoE（55B 激活）",
+    "flagship": true,
+    "desc": "亚马逊 Frontier Model Research（FMR）于 2026-12-01 在 AWS re:Invent 发布、同步开放权重的前沿模型，面向软件工程与长程智能体工作流。MoE 架构总参 1.1T、每 token 激活 55B，1M token 上下文、单次最大输出 128K，预训练用了 10T 以上 token 的文本、代码、技术文档与合成数据。官方口径是在美国开源权重模型中七项编程基准全部第一、在所有对比开源模型里四项第一：DeepSWE 74.2（pass@1，仅次于 Kimi K3.1 Pro 的 77.9）、FrontierSWE v2 31.5、Terminal-Bench 4.0 46.2，内部 held-out 的 AI SWE 65.4（同表 Opus 5.5 为 85.3、GPT-6 Astra 80.8）。Amazon Bedrock 定价每百万 tokens 输入 1 美元、缓存输入 0.03 美元、输出 3 美元，Trainium3 上输出速度 400+ tok/s；Turbo 模式（Trainium3 + Trainium3SR）可到 2200 tok/s，限量预览、价格未公布。权重按 Amazon Ergo Open-Weights License 发布，首日支持 SGLang/vLLM 自托管与 SageMaker AI 微调，编程工具侧兼容 Claude Code、Codex、Kiro、OpenCode。",
+    "tags": [
+      "开源",
+      "旗舰",
+      "编程",
+      "Agent",
+      "1M上下文",
+      "长程任务"
+    ],
+    "open_source": true,
+    "modalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "gemini-4-live",
+    "name": "Gemini 4 Live",
+    "company": "Google",
+    "origin": "us",
+    "date": "2026-12",
+    "params": "未公开",
+    "flagship": false,
+    "desc": "Google 于 2026-12-02 在 Gemini Live API 上发布的实时音频模型（API 名 gemini-4-live），把「快速默认对话」和「后台深度推理」收进同一个端点：省略 thinking_level 或设为 MINIMAL 时，首段音频延迟比 Gemini 3.8 Live 快 3 倍以上，并支持异步（NON_BLOCKING）与同步（BLOCKING）函数调用；设为 LOW/MEDIUM/HIGH 时可在通话同时跑多步推理与异步工具调用（此时只支持 NON_BLOCKING 函数声明）。能力上新增 2000+ 预设音色的扩展语音库、Tier 3 项目可用的自定义声音复刻（不支持设计音色）、Proactive Video 主动视频、会话中途改指令/增删工具（send_context_update）以及电信场景升级版 VAD。输入上限 131,072 tokens、输出 65,536 tokens，输入支持文本/图片/音频/视频、输出文本与音频。定价与 Gemini 3.8 Live 持平：每百万 tokens 文本输入 0.75 美元、音频输入 3 美元（或 0.005 美元/分钟）、图像视频 1 美元，输出文本 4.5 美元、音频 12 美元（0.018 美元/分钟）；付费档速率上限更高。同日 Google 还发布了 Gemini 4 Live Translate（70+ 语言实时语音翻译）。",
+    "tags": [
+      "多模态",
+      "voice",
+      "real-time",
+      "语音"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ]
+  },
+  {
+    "id": "minimax-m4",
+    "name": "MiniMax-M4",
+    "company": "MiniMax",
+    "origin": "cn",
+    "date": "2026-12",
+    "params": "2.74T MoE（66B 激活）",
+    "flagship": true,
+    "desc": "MiniMax 于 2026-12-03 晚间发布的新一代原生多模态旗舰 M4，总参 2.74 万亿、每 token 激活 660 亿，1M token 上下文。官方称在编程、Computer Use、金融与商业、芯片设计、3D 建模/游戏/视频制作以及 RSI 等任务上处于国内与开源模型前沿，并在真实软件工程、端到端 Web 开发与后训练类榜单上拿到开源第一。78 页技术报告《在算力约束下扩展模型智能》讲的是算力受限下怎么继续把模型做大：全部 68 个注意力层改用新一代稀疏注意力 MSA2，把单 token 的 KV 缓存压到上一代 MSA 的约四分之一；配套 MFlashKV 让 SSD 承担历史 KV 存储、HBM 只留索引与热数据。已在华为昇腾 950DT 与阿里平头哥真武 M890 超节点上完成推理部署与优化，官方称 100 TPS 下单芯片解码吞吐 1589 tok/s，约为 GB300 上 Kimi K3.1 的 3 倍（Kimi 侧数据引自 SemiAnalysis）。API 定价每百万 tokens 输入 0.8 美元、输出 3.1 美元、缓存读取 0.05 美元（国内 5 / 20 / 0.3 元）。权重尚未放出，官方称将在数周内开源。",
+    "tags": [
+      "旗舰",
+      "MoE",
+      "多模态",
+      "1M上下文",
+      "Agent",
+      "编程"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image",
+      "video"
+    ]
   }
 ]
