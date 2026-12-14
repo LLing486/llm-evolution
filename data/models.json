@@ -5109,5 +5109,53 @@
       "image",
       "video"
     ]
+  },
+  {
+    "id": "muse-ember-1-1",
+    "name": "Muse Ember 1.1",
+    "company": "Meta",
+    "origin": "us",
+    "date": "2026-12",
+    "params": "未公开",
+    "flagship": false,
+    "desc": "Meta 超级智能实验室于 2026-12-08 发布 Muse Ember 1.1（API 名 muse-ember-1.1），是 1.0 的效率向迭代：官方称在 Agent、编程与多模态任务上更强，单任务成本约降一半。上下文 1M tokens；架构改进让长上下文的成本曲线大幅压平——32K 时为 1.0 的 0.8 倍，256K 时约等于 1.0 在 48K 的成本（1.0 在 1M 时相对成本已到 11.9 倍，1.1 仅 3.5 倍），并取消了长上下文溢价。定价每百万 tokens 输入 0.07 美元、输出 0.35 美元（较 1.0 降 30%），缓存输入读取降价 50%；12-15 前免费，随后上架 Muse Code、Meta Model API 以及 Google Cloud、Cloudflare、Oracle、OpenCode、OpenRouter、Vercel、Box。官方对比表（Artificial Analysis）：智能指数 41、单任务成本 0.077 美元（1.0 为 36 / 0.116~0.136 美元，Claude Haiku 5.5 为 37 / 0.159 美元起）；AutomationBench-AA 42.2（1.0 为 37.8）、Agents' Last Exam 66.4、Terminal-Bench 4.1-AA 54.0（1.0 为 41.9）、OSWorld 2.1 75.7（partial）、Vals Index 61.7。Meta 称其在化生、网络安全与失控三类风险上均低于其 Superintelligence Scaling Framework 的高危阈值。",
+    "tags": [
+      "轻量",
+      "Agent",
+      "编程",
+      "1M上下文",
+      "降价"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ]
+  },
+  {
+    "id": "gpt-6-3-astra",
+    "name": "GPT-6.3 Astra",
+    "company": "OpenAI",
+    "origin": "us",
+    "date": "2026-12",
+    "params": "未公开",
+    "flagship": true,
+    "desc": "OpenAI 于 2026-12-11 发布的旗舰模型（API 名 gpt-6.3-astra），官方定位「最难项目的旗舰」：复杂编程、视觉设计与研究工作，能遵循项目约定、自查结果并在失败时换一种做法。相对 6.2 的关键变化是原生多模态输入——文本、图像之外直接支持音频输入（无需先转写即可询问语音与背景声），并新增 video_read 视频理解工具，可自主挑选片段、回看补帧；Responses API 还提供 persistent reasoning（beta，单轮最长 24 小时持续用工具、自检与重试）。上下文 1,050,000 tokens、最大输入 922,000、最大输出 128,000，知识截止 2026-05-18，推理档位 low/medium/high/xhigh/max，支持 Fast 模式但不支持 Ultrafast。定价与 6.2 持平：每百万 tokens 输入 8 美元、缓存输入 0.40 美元、缓存写入 10 美元、输出 40 美元；超过 272K 输入时整单按长上下文档计（16 / 0.80 / 60 美元），Batch 五折、Fast 两倍。官方对比表：Terminal-Bench 4.1 67.3%、单任务 4.40 美元，高于 Claude Opus 5.5 与 Claude Fable 5.2 的 65.8%（14.30 / 49.98 美元）和 Gemini 4 Neon 的 61.2%（5.82 美元）；Vals Index 71.7% 对 Fable 5.2 的 70.4%；LVBench 90.6% 对 6.2 的 89.5%。Artificial Analysis 智能指数 v5.0.2 为 64.0，仍以 0.8 分之差落后 Fable 5.2 的 64.8，但单任务成本约为其四分之一；同时开放 Chat Completions、Responses 与 Batch，另有 gpt-6.3-astra-healthcare 医疗检索配置。",
+    "tags": [
+      "旗舰",
+      "编程",
+      "Agent",
+      "1M上下文",
+      "原生音频",
+      "视频理解"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image",
+      "audio"
+    ]
   }
 ]
