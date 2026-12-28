@@ -4841,16 +4841,16 @@
     "date": "2026-11",
     "params": "750B（Loop Transformer：26 层前导 + 28 层中间层循环 2 遍 + 24 层收尾）",
     "flagship": true,
-    "desc": "智谱 Z.ai 于 2026-11-23 发布的首个 Loop Transformer 旗舰，也是国内第一家公开在主力模型上用「循环深度」换取推理能力的厂商。做法不是堆参数，而是把已预训练的 GLM-5 / GLM-5.3 750B 主干中间的 28 层改造成两遍循环：26 层前导 + 28 层中间层跑 2 遍 + 24 层收尾，按 Z.ai 自己的层编号即 78 个不同层执行 106 次前向，每个 token 的算力比 750B 参数量所暗示的多约三分之一，权重显存却不用多留三分之一。为让循环在 750B 规模上成立，Z.ai 做了三处工程改动：每次迭代独立的逐 token 门控（第一遍保守写、第二遍打开写满，难 token 第一遍写得更激进）、混合 KV 缓存（第二遍复用第一遍选出的稀疏 KV，自己只保留滑动窗口，否则 1M 上下文下内存直接翻倍）、以及复用第一遍稀疏注意力索引。模型支持 1M token 上下文、128K 最大输出，可读图片，具备思考模式、流式输出、函数调用、上下文缓存与 JSON 结构化输出，官方称响应速度可达约 200 tokens/s（非高峰）。定位「广义编程」，覆盖大型软件工程、安全、3D 建模与物理控制等超长链推理任务，官方称智能水平可对标 2T-3T 参数模型——但这一说法没有逐项旗舰基准支撑（受控证据主要来自 30B 试验模型），Z.ai 也承认模型可能陷入过长的思考循环。权重与按量 API 都未开放：目前仅作为 GLM Coding Plan 席位提供（Lite/Pro/Max 每月 18/80/168 美元，可在 Claude Code、Codex、Cursor、Cline 等受支持工具内调用），官方称 Model API 待安全评估完成后开放、权重待安全加固后开源。套餐按 credits 计量（credits =（输入×4.6 + 缓存输入×1.1 + 输出×16）/10000，新加坡时间工作日 14:00-18:00 高峰外半价），Lite 档每 5 小时 2000、每周 10000 credits，选择 glm-5.4 时周额度据报提升约 50%。",
+    "desc": "智谱 Z.ai 于 2026-11-23 发布的首个 Loop Transformer 旗舰，也是国内第一家公开在主力模型上用「循环深度」换取推理能力的厂商。做法不是堆参数，而是把已预训练的 GLM-5 / GLM-5.3 750B 主干中间的 28 层改造成两遍循环：26 层前导 + 28 层中间层跑 2 遍 + 24 层收尾，按 Z.ai 自己的层编号即 78 个不同层执行 106 次前向，每个 token 的算力比 750B 参数量所暗示的多约三分之一，权重显存却不用多留三分之一。为让循环在 750B 规模上成立，Z.ai 做了三处工程改动：每次迭代独立的逐 token 门控（第一遍保守写、第二遍打开写满，难 token 第一遍写得更激进）、混合 KV 缓存（第二遍复用第一遍选出的稀疏 KV，自己只保留滑动窗口，否则 1M 上下文下内存直接翻倍）、以及复用第一遍稀疏注意力索引。模型支持 1M token 上下文、128K 最大输出，可读图片，具备思考模式、流式输出、函数调用、上下文缓存与 JSON 结构化输出，官方称响应速度可达约 200 tokens/s（非高峰）。定位「广义编程」，覆盖大型软件工程、安全、3D 建模与物理控制等超长链推理任务，官方称智能水平可对标 2T-3T 参数模型——但这一说法没有逐项旗舰基准支撑（受控证据主要来自 30B 试验模型），Z.ai 也承认模型可能陷入过长的思考循环。权重与按量 API 都未开放：目前仅作为 GLM Coding Plan 席位提供（Lite/Pro/Max 每月 18/80/168 美元，可在 Claude Code、Codex、Cursor、Cline 等受支持工具内调用），官方称 Model API 待安全评估完成后开放、权重待安全加固后开源。套餐按 credits 计量（credits =（输入×4.6 + 缓存输入×1.1 + 输出×16）/10000，新加坡时间工作日 14:00-18:00 高峰外半价），Lite 档每 5 小时 2000、每周 10000 credits，选择 glm-5.4 时周额度据报提升约 50%。 2026-12-23 权重正式开源：Hugging Face 上线 zai-org/GLM-5.4 及 BF16、FP8 版（safetensors 总参数 753,985,860,610，即约 754B），采用 GLM-5.4 License——允许使用、修改、再分发与商用，但年聚合营收超过 10 亿美元的 MaaS 运营商在商用前须通过 Z.AI 安全审查；SGLang、vLLM、TokenSpeed 与 Transformers 均给出部署配方。",
     "tags": [
       "旗舰",
       "Loop Transformer",
       "编程",
-      "闭源",
+      "开源",
       "1M上下文",
       "多模态"
     ],
-    "open_source": false,
+    "open_source": true,
     "modalities": [
       "text",
       "image"
@@ -5373,6 +5373,207 @@
       "多模态",
       "1M上下文",
       "本地部署"
+    ],
+    "open_source": true,
+    "modalities": [
+      "text",
+      "image",
+      "video"
+    ]
+  },
+  {
+    "id": "claude-opus-56",
+    "name": "Claude Opus 5.6",
+    "company": "Anthropic",
+    "origin": "us",
+    "date": "2026-12",
+    "params": "未公开",
+    "flagship": true,
+    "desc": "Anthropic 于 2026-12-21 发布 Claude Opus 5.6（与 Sonnet 5.6 同稿），官方定位为 Opus 5.5 的实质升级而价格不变：输入 $4 / 输出 $20 每百万 tokens（缓存读为输入价 5%、Batch 半价），1M tokens 上下文、128K 最大输出，知识截止 2026-10，自适应思考常开（默认 effort=medium，可上调至 xhigh），API id claude-opus-5-6。官方基准：AA 智能指数 v5.1 得 65 分登顶（Fable 5.2 62、GPT-6.3 Astra 61、Gemini 4 Neon 59）；FrontierCode 2.0 Main 57.6%（xhigh，Opus 5.5 为 47.3%）、Terminal-Bench 4.1 73.0%、Terminal-Bench-Science 0.1 79.3%、Harvey LAB 2.0 Elo 2219、AutomationBench 1.5 63.0%（Opus 5.5 27.0%）、BenchCAD 2.1 91.4%、RoboDojo Sim 82.2%、CVE Rediscovery 91.2%。重点是视觉与空间理解的跃升——前端、密集图表与文档阅读、3D 建模、自己生成图片与视频，配合新产品 Claude 3D Builds（自然语言生成可导出、可 3D 打印的模型）与 Claude Duet；Anthropic 称为了加强防护曾刻意推迟其广泛发布，对生物、网络安全、LLM 预训练研究与密码学等高风险请求会转交更早的模型。同日上线 AWS、Google Cloud、Microsoft Foundry 与 Claude 平台，Google Cloud 另有 Fast 模式（最高 2.5 倍速，$8/$40）。",
+    "tags": [
+      "旗舰",
+      "编程",
+      "3D",
+      "多模态",
+      "安全",
+      "1M上下文"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image"
+    ]
+  },
+  {
+    "id": "claude-sonnet-56",
+    "name": "Claude Sonnet 5.6",
+    "company": "Anthropic",
+    "origin": "us",
+    "date": "2026-12",
+    "params": "未公开",
+    "flagship": false,
+    "desc": "Anthropic 于 2026-12-21 与 Opus 5.6 同稿发布的 Claude Sonnet 5.6，定价与 Sonnet 5.5 持平：输入 $2 / 输出 $10 每百万 tokens（缓存读为输入价 5%、Batch 半价），1M tokens 上下文、128K 最大输出，知识截止 2026-10，自适应思考常开、默认 effort=medium（可设 Low 压成本），API id claude-sonnet-5-6；发布即成为 claude.ai 免费层默认模型。官方基准：AA 智能指数 v5.1 得 59 分（Sonnet 5.5 52）；FrontierCode 2.0 Main 52.1%（xhigh，上一代 42.2%）、Terminal-Bench 4.1 67.9%、Terminal-Bench-Science 0.1 74.9%、Harvey LAB 2.0 Elo 2109、AutomationBench 1.5 50.0%、HealthBench Professional 76.1%、BenchCAD 2.1 82.0%、RoboDojo Sim 59.6%、CVE Rediscovery 85.6%。官方称在高频量产业务上更可靠、日常回复更清晰易读；因编码时会拉入更多工具，默认档位在 Claude Code 下成本比上一代高约 10%，成本敏感场景可降到 Low 仍强于 Sonnet 5.5。与 Opus 5.6 共享同一套生物/网络安全/密码学 safeguard（部分请求会被转交更早模型）；12-21 至 01-03 对符合条件的付费用户提供最高 2 倍额度。",
+    "tags": [
+      "编程",
+      "Agent",
+      "高效",
+      "性价比",
+      "安全"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image"
+    ]
+  },
+  {
+    "id": "gpt-ada",
+    "name": "GPT-Ada",
+    "company": "OpenAI",
+    "origin": "us",
+    "date": "2026-12",
+    "params": "未公开",
+    "flagship": true,
+    "desc": "OpenAI 于 2026-12-21 公布 OpenAI Voyager 计划的第一个模型 GPT-Ada（以 Ada Lovelace 命名），只面向 AMD、Shopify、Epic Games、Higgsfield、Diode、马自达、Datadog 等筛选后的企业与合作研究机构，不向 ChatGPT 用户开放，参数与定价均未公开。官方实测横跨芯片设计、内核优化、动画/游戏、机器人、物理工程、预测与软件工程：从零写乱序执行 64 位 RISC-V CPU 核心的 RTL，最高推理档下 90% 设计同时满足三项指标、通过设计的平均估算吞吐为参考核心 5.0 倍（GPT-6.3 Astra 2.1×、GPT-6.2 Astra 1.6×）；SemiAnalysis 的 GDPx 芯片设计基准得 37.1（Claude Fable 5.2 为 15.6）；改写 Moonshot Kimi K3.1-Pro 的 GPU 内核后称同等流量下 1 亿美元硬件账单可降到 2800 万美元；用 Blender 依一段文字生成可编辑 3D 拉力赛车场景（每秒 480 次路面采样物理仿真、12 条音轨全部由代码生成），并与 Epic 把动画电影《CRITTERZ》做成虚幻引擎可玩游戏；机器人 BEHAVIOR-1K 完整任务成功率 60.8%（GPT-6.3 Astra 40.4%）、RoboColiseum II 58.4；为马自达把 CX-5 仿真风阻降低 9.3%；两天内由一名工程师驱动建成一致性测试通过率 >98% 的 JavaScript 引擎（累计 45.5 小时）。OpenAI 称 Voyager 会按迭代部署原则持续向合作伙伴提供研发中的前沿模型，再把经验用于公开模型。",
+    "tags": [
+      "旗舰",
+      "受信访问",
+      "芯片设计",
+      "3D",
+      "Agent"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "gpt-6-2-cyber",
+    "name": "GPT-6.2 Cyber",
+    "company": "OpenAI",
+    "origin": "us",
+    "date": "2026-12",
+    "params": "未公开",
+    "flagship": false,
+    "desc": "OpenAI 于 2026-12-21 通过 API 变更日志发布 GPT-6.2 Cyber（model id gpt-6.2-cyber），接替 11 月的 GPT-6 Cyber：面向经审批且具备 Daybreak Red 权限的组织，用于在授权安全研究中排查代码与二进制漏洞、验证补丁是否真正修复（Responses API 中需把 access_programs.cyber 设为 daybreak_red），只走 v1/responses 端点，输入输出均为文本（上一代还支持图像输入）。规格：1,050,000 tokens 上下文（最大输入 922,000、最大输出 128,000），支持 reasoning tokens、结构化输出、prompt 缓存，不支持 Batch、微调与音频/图像端点。定价每百万 tokens 输入 $40、缓存输入 $2、缓存写 $50（30 分钟）/ $100（12 小时）、输出 $200；输入超过 272K tokens 后为 $80 / $4 / $300。官方要求已有 GPT-6 Cyber 的组织在切换前先确认新模型的权限与凭证。",
+    "tags": [
+      "安全",
+      "漏洞研究",
+      "受信访问",
+      "Agent"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "subq-savant-1-5",
+    "name": "SubQ Savant 1.5",
+    "company": "Subquadratic",
+    "origin": "us",
+    "date": "2026-12",
+    "params": "未公开",
+    "flagship": false,
+    "desc": "美国初创 Subquadratic 于 2026-12-21 发布 SubQ Savant 1.5（API 模型名 subq-savant-1.5，端点 api.subq.ai/v1），是 2026-12-02 首发的 4M 上下文模型 SubQ Savant 在其 1.4 版之后约三周的一次检查点更新：上下文与价格都不变，仍为 4,194,304 tokens、输入 $0.10 / 缓存输入 $0.01 / 输出 $0.50 每百万 tokens 且不收长上下文溢价，官方称 4M 上下文下 RULER 达 90.8%，前代上线 19 天服务超过 25 万用户、累计 100 万亿 tokens（68% 请求输入超过 300K）。Artificial Analysis 测得 AA 智能指数 37（与 GLM-5.4 max、Mistral 5 Flash max 同级），Coding Agent Index 51.3（Claude Haiku 5.5 29.6、GPT-6 Luna 25.9），SWE-Atlas-QnA-AA 73.7% 当时居所有模型第一，Terminal-Bench 4.1 49.0%、FrontierCode 31.1%、AutomationBench-AA 76.1%、Terminal-Bench Science 32.9%；被指每题输出约 27.6 万 tokens 过于啰嗦、单题耗时 17.2 分钟。支持文本与图像输入，发布当周至 12-27 半价促销。",
+    "tags": [
+      "长上下文",
+      "4M上下文",
+      "Agent",
+      "编程",
+      "低成本"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image"
+    ]
+  },
+  {
+    "id": "kimi-k3-2-flash",
+    "name": "Kimi K3.2 Flash",
+    "company": "月之暗面",
+    "origin": "cn",
+    "date": "2026-12",
+    "params": "未公开",
+    "flagship": false,
+    "desc": "月之暗面 2026-12-22 发布其首个 Flash 模型 Kimi K3.2 Flash（model id kimi-k3.2-flash），主打速度与成本：100 万 tokens 上下文，原生支持图片与视频输入，思考常开、reasoning_effort 支持 low/medium/high/xhigh/max 五档（默认 max，官方建议日常用低档避免过度思考）；定价每百万 tokens 输入 2 元、输出 8 元、缓存命中 0.04 元（海外 $0.30 / $1.20 / $0.006），输出价约为 K3.1 Pro 的 1/8，与 DeepSeek V4.1 Flash 高峰档拉平。定位为 K3.1 Pro 的子 Agent：Pro 负责拆解与调度，多个 Flash 并行探索代码库、实现改动与测试，官方称 72 个场景的 3D 建模任务用 1 个 Pro 协调 10 个 Flash 后耗时从 3.5 小时降到 1.8 小时、token 消耗减少约 65%；Terminal-Bench 4.1 得 60.6 分、GDP.pdf 49 分。已在华为昇腾 950DT 与平头哥真武 M890 上完成推理适配。发布当天起在 Kimi Work、Kimi Code、Kimi.com 与 Kimi App 陆续上线、24 小时内覆盖全量用户；官方 API 平台截至 12-28 仍未上架（称未来数周开放），模型权重同样未放出、计划未来数周开放，12-25 起已通过 OpenRouter 等第三方渠道上架。官方列出三项局限：回答容易过长、Max 档易过度思考、偶尔会探索任务之外的文件目录。",
+    "tags": [
+      "高性价比",
+      "低延迟",
+      "Agent",
+      "多模态",
+      "1M上下文"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image",
+      "video"
+    ]
+  },
+  {
+    "id": "minicpm-o-55",
+    "name": "MiniCPM-o 5.5",
+    "company": "面壁智能",
+    "origin": "cn",
+    "date": "2026-12",
+    "params": "35B MoE（3B 激活）",
+    "flagship": false,
+    "desc": "面壁智能与 OpenBMB 于 2026-12-23 首届技术开放日发布 MiniCPM-o 5.5，官方称是全球首个原生全双工全模态智能体模型：35B-A3B MoE（每 token 激活约 3B）、256K 上下文，把视觉感知、语音理解与生成、思考与工具调用统一到同一条时间线（OmniAgent-Flow），能在持续说话的同时继续看与听并原生发起工具调用，开发者可用 DuFlex 定制何时开口、何时调用工具、结果用语音播报还是卡片展示。官方称在全双工视听评测 Omni-StreamingEval 与全双工语音评测 FDB v1.5 上刷新开源 SOTA、领先 Doubao-Seed-Realtime-1.0 与 GPT-Live-1，同时图文理解与语言推理相比 MiniCPM-V 4.7 35B-A3B 不退化；借 LES 2.0 专家预读与混合量化，内存占用从 42.4 GiB 降到 7.58 GiB（-82%）、整帧判定 P95 延迟从 2.28 秒降到 0.88 秒，已在 M4 芯片 iPad 上跑通本地全双工实时交互原型（端侧实时工具调用当时尚未实现）。发布当天开放 API 与官方体验平台，模型权重、推理代码与部署指南标注「即将发布」尚未放出（计划 Apache-2.0），配套开源桌面端 CPM-o Desktop。",
+    "tags": [
+      "全双工",
+      "多模态",
+      "端侧",
+      "Agent",
+      "实时交互"
+    ],
+    "open_source": false,
+    "modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ]
+  },
+  {
+    "id": "hy4-1-flash",
+    "name": "Hy4.1 flash",
+    "company": "腾讯",
+    "origin": "cn",
+    "date": "2026-12",
+    "params": "220B (含 64B Engram 参数, 12B 激活)",
+    "flagship": false,
+    "desc": "腾讯混元 2026-12-24 发布并开源 Hy4.1 flash（权重 12-22 已上传 Hugging Face / ModelScope / AtomGit，Tencent Hy License），维持 Hy4 flash 的定价：每百万 tokens 输入 0.5 元、输出 2 元、缓存命中 0.02 元，同时静默更新 Hy4 以缓解过度思考。总参数 220B（语言主干 155.5B + 63.5B Engram 查表参数 + 0.43B ViT + 0.85B DFly2.1 草稿模型），每 token 激活 12B（文本 11.3B + 视觉 0.43B）；42 层主干为 1 层稠密加 41 层 MoE，512 路由专家每 token 激活 16 个 + 1 共享专家，首次把稀疏注意力（IndexPool）与滑动窗口按 1:3 混排，MoE 改到低维 latent 空间运算，视觉侧沿用 SigLIP2-So400m 编码器；原生文本+图像输入，1M（1,048,576）tokens 上下文。相比 Hy4 flash：OSWorld 2.1 电脑操作成功率 74.9%（+6.8 个百分点），OpenCode 上 30 个真实 GitHub PR 完成 26 个且 token 用量少约 18%，公测自愿样本中提速 25%、总 token 消耗减少 30% 以上，PPT/Word/表格编辑与「许愿式」前端生成明显变强。已接入 WorkBuddy（限免至 2027-01-31）、元宝、ima、企业微信智能助理大圆、QQ、Marvis、腾讯新闻，API 上线腾讯云 TokenHub 与 OpenRouter。",
+    "tags": [
+      "开源",
+      "MoE",
+      "多模态",
+      "1M上下文",
+      "低成本"
+    ],
+    "open_source": true,
+    "modalities": [
+      "text",
+      "image"
+    ]
+  },
+  {
+    "id": "ling-3-3-flash",
+    "name": "Ling-3.3-flash",
+    "company": "蚂蚁百灵",
+    "origin": "cn",
+    "date": "2026-12",
+    "params": "560B MoE（25B 激活）",
+    "flagship": false,
+    "desc": "蚂蚁百灵于 2026-12-26 正式发布并开源（MIT）Ling-3.3-flash，权重 12-25 已上线 Hugging Face 与魔搭，延续 560B 总参数 / 25B 激活的原生多模态 MoE 规模，支持文本、图像、视频输入与原生 1M tokens 上下文。架构把上代的 MLA 升级为压缩稀疏注意力（CSA），72 层按 7:1 混排 63 层 KDA 与 9 层 CSA，索引器做 4:1 序列压缩、top-k 2048，512 路由专家每 token 激活 8 个 + 1 共享专家。Artificial Analysis 智能指数 v5.1.1 从 30 升到 41（官方称全球开源模型第二、开源 Flash 第一）；Terminal-Bench 4.1 通过率 35.4%→61.1%，AutomationBench-AA v1.5 目标完成度 54.5%→78.7%，FrontierCode-AA 17.4%→23.9%，Terminal-Bench-Science 0.1 19.1%→39.0%，HLE Diamond 18.5→37.1，AA-Omniscience 幻觉率 34.7%→20.8% 且准确率 31.8%→34.0%；单任务平均输出 token 从 26.7 万降到 19.5 万（-27%），128K–256K 代码生成的峰值请求吞吐为上代 2.75 倍，视觉 token 压缩 RePAC 让 32 张图请求的首 token 时延从 25.11 秒降到 12.34 秒。定价每百万 tokens 输入 2.2 元、输出 8.8 元、缓存命中 0.22 元；已完成平头哥真武系列芯片适配，同步开源终端编码智能体 Ling-Harness。",
+    "tags": [
+      "开源",
+      "MoE",
+      "多模态",
+      "智能体",
+      "1M上下文",
+      "MIT"
     ],
     "open_source": true,
     "modalities": [

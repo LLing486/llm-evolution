@@ -188,5 +188,10 @@
     "color": "#c026d3",
     "logo": "PI",
     "origin": "us"
+  },
+  "Subquadratic": {
+    "color": "#0ea5e9",
+    "logo": "SQ",
+    "origin": "us"
   }
 }
